@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import MovieList from "./components/MovieList";
+import MovieDetails from "./components/MovieDetails";
+import movies from "./movie";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    return ( <
+            Routes > { " " } { /* الصفحة الرئيسية: تعرض جميع الأفلام */ } { " " } <
+            Route path = "/"
+            element = { < MovieList movies = { movies }
+                />} / > { /* صفحة تفاصيل الفيلم: description + trailer */ } { " " } <
+                Route path = "/movie/:id"
+                element = { < MovieDetails movies = { movies }
+                    />} / >
+                    <
+                    /Routes>
+                );
+            }
 
-export default App;
+            export default App;
